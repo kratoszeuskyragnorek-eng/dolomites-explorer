@@ -343,16 +343,16 @@ html:not(.map-only) #explorer:fullscreen {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 3px;
-  color: #29434a;
-  background: rgb(255 255 255 / 82%);
+  border-radius: var(--map-panel-radius);
+  color: var(--map-control-text);
+  background: var(--map-control-bg);
+  backdrop-filter: blur(10px);
   pointer-events: auto;
   transition: background-color 180ms ease, color 180ms ease;
 }
 
 .map-home:hover {
-  background: #fff;
-  color: #152d33;
+  background: var(--map-control-active);
 }
 
 .map-home svg {

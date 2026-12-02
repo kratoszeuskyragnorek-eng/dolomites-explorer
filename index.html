@@ -8,9 +8,9 @@
   <title>Маршрут в движении · Доломиты</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2329382b'/%3E%3Cpath d='M6 29 17 10l6 12 4-7 8 14' fill='none' stroke='%23f5f2df' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/story/fonts/fonts.css?v=forum-jost">
-  <link rel="stylesheet" href="./styles.css?v=graphite-map-controls">
-  <link rel="stylesheet" href="./journey.css?v=shared-story-reveal">
-  <link rel="stylesheet" href="./make-it.css?v=relief-steps">
+  <link rel="stylesheet" href="./styles.css?v=figma-relief">
+  <link rel="stylesheet" href="./journey.css?v=figma-relief">
+  <link rel="stylesheet" href="./make-it.css?v=figma-relief">
   <script>
     if (new URLSearchParams(location.search).get('view') === 'map') {
       document.documentElement.classList.add('map-only');
@@ -118,99 +118,103 @@
     </section>
 
     <div id="history" class="journey-only journey-story" tabindex="-1">
-      <section class="chapter relief-chapter" aria-labelledby="relief-title" data-node-id="151:789">
-        <img class="chapter-image" src="./assets/story/relief-sunset.png" alt="" loading="lazy" decoding="async">
+      <section class="chapter relief-chapter" aria-labelledby="relief-title" data-node-id="216:1121">
+        <img class="chapter-image" src="./assets/story/relief-landscape-base.png" alt="" loading="lazy" decoding="async">
+        <img class="relief-foreground" src="./assets/story/relief-landscape-foreground.svg" alt="" width="1442" height="418" loading="lazy" decoding="async">
+        <img class="relief-sun" src="./assets/story/relief-sun.svg" alt="" width="244" height="244" loading="lazy" decoding="async">
+        <img class="relief-slope" src="./assets/story/relief-landscape-slope.svg" alt="" width="771" height="317" loading="lazy" decoding="async">
         <div class="chapter-content">
           <h2 id="relief-title" data-reveal>Рельеф, который<br>меняется</h2>
           <p data-reveal>Доломиты кажутся неподвижными, но их рельеф продолжает меняться. Талая вода просачивается в трещины и при замерзании расширяет их. Постепенно от скал отделяются обломки, которые смещаются вниз и образуют осыпи.</p>
         </div>
       </section>
 
-      <section class="relief-process" aria-labelledby="relief-process-title" data-node-id="158:392">
-        <h2 id="relief-process-title" data-reveal>Как это<br>работает?</h2>
-        <ol class="relief-steps" role="list">
-          <li data-reveal>
-            <span class="relief-step-number" aria-hidden="true">1</span>
-            <div>
-              <h3>Снег</h3>
-              <p>Таяние снега наполняет склон влагой и запускает движение воды.</p>
-            </div>
-          </li>
-          <li data-reveal>
-            <span class="relief-step-number" aria-hidden="true">2</span>
-            <div>
-              <h3>Вода</h3>
-              <p>Талая и дождевая вода проникает в поры и трещины горной породы.</p>
-            </div>
-          </li>
-          <li data-reveal>
-            <span class="relief-step-number" aria-hidden="true">3</span>
-            <div>
-              <h3>Лёд</h3>
-              <p>При замерзании вода расширяется. Повторение этих циклов постепенно расширяет трещины.</p>
-            </div>
-          </li>
-          <li data-reveal>
-            <span class="relief-step-number" aria-hidden="true">4</span>
-            <div>
-              <h3>Осыпь</h3>
-              <p>Отколовшиеся обломки смещаются вниз по склону и накапливаются у подножия скал.</p>
-            </div>
-          </li>
-        </ol>
-        <img class="relief-transition" src="./assets/story/relief-transition.svg" alt="" width="348" height="348" loading="lazy" decoding="async">
-      </section>
+      <div class="relief-reading">
+        <img class="relief-reading-image" src="./assets/story/relief-topography.webp" alt="" width="1664" height="2965" loading="lazy" decoding="async">
+        <section class="relief-process" aria-labelledby="relief-process-title" data-node-id="216:1128">
+          <h2 id="relief-process-title" data-reveal>Как это<br>работает?</h2>
+          <ol class="relief-steps" role="list">
+            <li data-reveal>
+              <img class="relief-step-pin" src="./assets/story/relief-process-pin.svg" width="43" height="67" alt="">
+              <div>
+                <h3>Снег</h3>
+                <p>Таяние снега наполняет склон влагой и запускает движение воды.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <img class="relief-step-pin" src="./assets/story/relief-process-pin.svg" width="43" height="67" alt="">
+              <div>
+                <h3>Вода</h3>
+                <p>Талая и дождевая вода проникает в поры и трещины горной породы.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <img class="relief-step-pin" src="./assets/story/relief-process-pin.svg" width="43" height="67" alt="">
+              <div>
+                <h3>Лёд</h3>
+                <p>При замерзании вода расширяется. Повторение этих циклов постепенно расширяет трещины.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <img class="relief-step-pin" src="./assets/story/relief-process-pin.svg" width="43" height="67" alt="">
+              <div>
+                <h3>Осыпь</h3>
+                <p>Отколовшиеся обломки смещаются вниз по склону и накапливаются у подножия скал.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
 
-      <section class="chapter erosion-chapter" aria-labelledby="erosion-title" data-node-id="140:587">
-        <img class="chapter-image" src="./assets/story/radiance.png" alt="" loading="lazy" decoding="async">
-        <div class="chapter-content">
-          <div>
-            <p class="story-label" data-reveal>07 / Природа маршрута</p>
-            <h2 id="erosion-title" data-reveal>Почему меняются<br>тропы и склоны</h2>
+        <section class="chapter erosion-chapter" aria-labelledby="erosion-title" data-node-id="216:1157">
+          <div class="chapter-content">
+            <div>
+              <p class="story-label" data-reveal>07 / Природа маршрута</p>
+              <h2 id="erosion-title" data-reveal>Почему меняются<br>тропы и склоны</h2>
+            </div>
+            <div class="erosion-copy">
+              <p data-reveal>Рельеф меняется — и вместе с ним меняется путь.</p>
+              <p data-reveal>Вода проникает в трещины и замерзает. Трещины расширяются, а отколовшиеся обломки смещаются вниз по склону.</p>
+              <p data-reveal>Вода → лёд → трещина → осыпь</p>
+            </div>
           </div>
-          <div class="erosion-copy">
-            <p data-reveal>Рельеф меняется — и вместе с ним меняется путь.</p>
-            <p data-reveal>Вода проникает в трещины и замерзает. Трещины расширяются, а отколовшиеся обломки смещаются вниз по склону.</p>
-            <p data-reveal>Вода → лёд → трещина → осыпь</p>
+        </section>
+
+        <section id="routes" class="gallery-chapter" aria-labelledby="routes-title" data-node-id="140:598">
+          <h2 id="routes-title">
+            <span data-reveal>От наблюдения — к путешествию.</span>
+            <span data-reveal>Выбери маршрут в Альта-Бадии</span>
+            <span data-reveal>и взгляни на Доломиты вместе с местным гидом.</span>
+          </h2>
+          <div class="route-gallery">
+            <figure class="gallery-panel" data-expanded data-reveal>
+              <img src="./assets/story/setsas.png" alt="" loading="lazy" decoding="async">
+              <span class="gallery-tag">Маршрут</span>
+              <figcaption><h3><button type="button" aria-expanded="true" aria-controls="gallery-setsas">Setsas и Pralongiá</button></h3><div id="gallery-setsas" class="gallery-details"><div><p>Плато, панорамы и следы перемен в ландшафте.</p><a href="https://www.altabadia.org/en/dolomites/hiking-alta-badia/detail/oa/from-passo-valparola-to-pralongia-and-down-to-san-cassiano">Открыть маршрут</a></div></div></figcaption>
+            </figure>
+            <figure class="gallery-panel" data-reveal>
+              <img src="./assets/story/piz-boe.png" alt="" loading="lazy" decoding="async">
+              <figcaption><h3><button type="button" aria-expanded="false" aria-controls="gallery-geology">С геологом</button></h3><div id="gallery-geology" class="gallery-details" inert><div><p>Породы и следы ледников на горных тропах.</p><a href="#guides" data-guide-format>Выбрать поход с гидом</a></div></div></figcaption>
+            </figure>
+            <figure class="gallery-panel" data-reveal>
+              <img src="./assets/story/puez-odle.png" alt="" loading="lazy" decoding="async">
+              <figcaption><h3><button type="button" aria-expanded="false" aria-controls="gallery-puez">Puez-Odle</button></h3><div id="gallery-puez" class="gallery-details" inert><div><p>Скальные массивы и высокогорные тропы.</p><a href="https://www.altabadia.org/en/bike/cycling-tours-dolomites/detail/oa/from-colfosco-to-the-sassongher-and-gherdenacia-ending-in-la-villa-1">Открыть маршрут</a></div></div></figcaption>
+            </figure>
+            <figure class="gallery-panel" data-reveal>
+              <img src="./assets/story/braies.png" alt="" loading="lazy" decoding="async">
+              <figcaption><h3><button type="button" aria-expanded="false" aria-controls="gallery-fanes">Fanes-Senes-Braies</button></h3><div id="gallery-fanes" class="gallery-details" inert><div><p>Горные озёра и плато восточных Доломитов.</p><a href="#explorer">Карта остановок</a></div></div></figcaption>
+            </figure>
+            <figure class="gallery-panel" data-reveal>
+              <img src="./assets/story/last-of-the-mohicans.png" alt="" loading="lazy" decoding="async">
+              <figcaption><h3><button type="button" aria-expanded="false" aria-controls="gallery-guides">Местные гиды</button></h3><div id="gallery-guides" class="gallery-details" inert><div><p>Горные и пешеходные гиды Альта-Бадии.</p><a href="https://www.altabadia.org/en/dolomites/mountain-guides-alta-badia-dolomites">Найти гида</a></div></div></figcaption>
+            </figure>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="routes" class="gallery-chapter" aria-labelledby="routes-title" data-node-id="140:598">
-        <h2 id="routes-title">
-          <span data-reveal>От наблюдения — к путешествию.</span>
-          <span data-reveal>Выбери маршрут в Альта-Бадии</span>
-          <span data-reveal>и взгляни на Доломиты вместе с местным гидом.</span>
-        </h2>
-        <div class="route-gallery">
-          <figure class="gallery-panel" data-expanded data-reveal>
-            <img src="./assets/story/setsas.png" alt="" loading="lazy" decoding="async">
-            <span class="gallery-tag">Маршрут</span>
-            <figcaption><h3><button type="button" aria-expanded="true" aria-controls="gallery-setsas">Setsas и Pralongiá</button></h3><div id="gallery-setsas" class="gallery-details"><div><p>Плато, панорамы и следы перемен в ландшафте.</p><a href="https://www.altabadia.org/en/dolomites/hiking-alta-badia/detail/oa/from-passo-valparola-to-pralongia-and-down-to-san-cassiano">Открыть маршрут</a></div></div></figcaption>
-          </figure>
-          <figure class="gallery-panel" data-reveal>
-            <img src="./assets/story/piz-boe.png" alt="" loading="lazy" decoding="async">
-            <figcaption><h3><button type="button" aria-expanded="false" aria-controls="gallery-geology">С геологом</button></h3><div id="gallery-geology" class="gallery-details" inert><div><p>Породы и следы ледников на горных тропах.</p><a href="#guides" data-guide-format>Выбрать поход с гидом</a></div></div></figcaption>
-          </figure>
-          <figure class="gallery-panel" data-reveal>
-            <img src="./assets/story/puez-odle.png" alt="" loading="lazy" decoding="async">
-            <figcaption><h3><button type="button" aria-expanded="false" aria-controls="gallery-puez">Puez-Odle</button></h3><div id="gallery-puez" class="gallery-details" inert><div><p>Скальные массивы и высокогорные тропы.</p><a href="https://www.altabadia.org/en/bike/cycling-tours-dolomites/detail/oa/from-colfosco-to-the-sassongher-and-gherdenacia-ending-in-la-villa-1">Открыть маршрут</a></div></div></figcaption>
-          </figure>
-          <figure class="gallery-panel" data-reveal>
-            <img src="./assets/story/braies.png" alt="" loading="lazy" decoding="async">
-            <figcaption><h3><button type="button" aria-expanded="false" aria-controls="gallery-fanes">Fanes-Senes-Braies</button></h3><div id="gallery-fanes" class="gallery-details" inert><div><p>Горные озёра и плато восточных Доломитов.</p><a href="#explorer">Карта остановок</a></div></div></figcaption>
-          </figure>
-          <figure class="gallery-panel" data-reveal>
-            <img src="./assets/story/last-of-the-mohicans.png" alt="" loading="lazy" decoding="async">
-            <figcaption><h3><button type="button" aria-expanded="false" aria-controls="gallery-guides">Местные гиды</button></h3><div id="gallery-guides" class="gallery-details" inert><div><p>Горные и пешеходные гиды Альта-Бадии.</p><a href="https://www.altabadia.org/en/dolomites/mountain-guides-alta-badia-dolomites">Найти гида</a></div></div></figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="trail-rules" class="pause-chapter" aria-labelledby="pause-title">
-        <h2 id="pause-title">Держись<br>размеченной тропы</h2>
-        <p>Так ты сохраняешь растения, уменьшаешь эрозию и не тревожишь животных.</p>
-      </section>
+        <section id="trail-rules" class="pause-chapter" aria-labelledby="pause-title" data-node-id="216:1197">
+          <h2 id="pause-title">Замечать перемены.<br>Понимать горы.<br>Идти бережно.</h2>
+          <p>Держись размеченной тропы. Так ты сохраняешь растения, уменьшаешь эрозию и не тревожишь животных.</p>
+        </section>
+      </div>
 
       <div class="route-landscape">
         <img class="route-landscape-image" src="./assets/story/dolomites-route-terrain.webp" alt="" width="2160" height="3014" loading="lazy" decoding="async">
@@ -252,9 +256,8 @@
         </section>
       </div>
 
-      <footer class="journey-footer" data-node-id="140:686">
+      <footer class="journey-footer" data-node-id="216:1263">
         <div class="footer-frame">
-          <img class="footer-photo" src="./assets/story/footer-background.png" alt="" loading="lazy" decoding="async">
           <div class="footer-columns">
             <nav aria-label="Меню">
               <h2>Меню</h2>
@@ -289,7 +292,7 @@
     </div>
   </main>
 
-  <script type="module" src="./journey.js?v=relief-steps"></script>
+  <script type="module" src="./journey.js?v=figma-relief"></script>
   <script type="module" src="./route-picker.js?v=smooth-route-gallery"></script>
 </body>
 </html>
