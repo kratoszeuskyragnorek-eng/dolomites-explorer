@@ -1,0 +1,91 @@
+const mix = (from, to, amount) => from + (to - from) * amount;
+const clamp = value => Math.min(1, Math.max(0, value));
+const smooth = progress => progress * progress * (3 - 2 * progress);
+
+function cubic(from, control1, control2, to, amount) {
+  const remaining = 1 - amount;
+  return remaining ** 3 * from + 3 * remaining ** 2 * amount * control1 +
+    3 * remaining * amount ** 2 * control2 + amount ** 3 * to;
+}
+
+function followPins(stops, position) {
+  const nextIndex = stops.findIndex(stop => stop.at > position);
+  if (nextIndex === -1) return stops.at(-1);
+  const from = stops[nextIndex - 1];
+  const to = stops[nextIndex];
+  const travel = (position - from.at) / (to.at - from.at);
+  const growth = smooth(clamp((travel - .25) / .75));
+  return {
+    x: mix(from.x, to.x, growth),
+    y: mix(from.y, to.y, travel),
+    diameter: mix(from.diameter, to.diameter, growth)
+  };
+}
+
+export function prepareReliefMotion(story) {
+  const chapter = story.querySelector('.relief-chapter');
+  const sun = chapter.querySelector('.relief-sun');
+  const list = story.querySelector('.relief-steps');
+  const process = list.closest('.relief-process');
+  const rows = Array.from(list.children, row => ({row, pin: row.querySelector('.relief-step-pin')}));
+
+  return () => {
+    const position = window.scrollY;
+    const viewHeight = window.innerHeight;
+    const chapterBox = chapter.getBoundingClientRect();
+    const chapterTop = position + chapterBox.top;
+    const processBox = process.getBoundingClientRect();
+    const fullSize = sun.offsetWidth;
+    const origin = {
+      x: chapterBox.left + sun.offsetLeft + fullSize / 2,
+      y: chapterTop + sun.offsetTop + fullSize / 2
+    };
+    const pins = rows.map(({pin}) => {
+      const box = pin.getBoundingClientRect();
+      // The 36px disk is centered at (18, 24) in the 43 × 67 pin SVG.
+      return {
+        x: box.left + box.width * 18 / 43,
+        y: position + box.top + box.height * 24 / 67,
+        diameter: box.width * 36 / 43
+      };
+    });
+    const first = pins[0];
+    const distance = first.y - origin.y;
+    const firstArrival = Math.max(chapterTop + Math.max(180, viewHeight * .32), first.y - viewHeight * .46);
+    const descent = .8;
+    const arrivals = pins.map(pin => ({...pin, at: firstArrival + (pin.y - first.y) * descent}));
+    // The lower sun's center in the 1440 × 813 reference is (694, 763).
+    const endInset = Math.max(processBox.height * 50 / 813, chapterBox.width <= 660 ? fullSize / 2 + 10 : 0);
+    const endY = position + processBox.bottom - endInset;
+    const destination = {
+      x: processBox.left + processBox.width * 694 / 1440,
+      y: endY,
+      at: firstArrival + (endY - first.y) * descent,
+      diameter: fullSize
+    };
+
+    const approachLength = firstArrival - chapterTop;
+    const approach = clamp((position - chapterTop) / approachLength);
+    const lift = Math.min(chapterBox.height * .34, distance * .58);
+    const point = approach < 1 ? {
+      x: cubic(origin.x, mix(origin.x, first.x, .34), first.x, first.x, approach),
+      y: cubic(origin.y, origin.y - lift, first.y - approachLength / (3 * descent), first.y, approach),
+      diameter: mix(fullSize, first.diameter, smooth(clamp(approach / .9)))
+    } : followPins([...arrivals, destination], position);
+
+    chapter.toggleAttribute('data-sun-in-front', approach >= .29);
+    sun.style.setProperty('--relief-sun-offset', `${point.x - origin.x}px ${point.y - origin.y}px`);
+    sun.style.setProperty('--relief-sun-scale', point.diameter / fullSize);
+
+    let lineProgress = 0;
+    rows.forEach(({row}, index) => {
+      const arrivedAt = arrivals[index].at;
+      const nextArrival = (arrivals[index + 1] ?? destination).at;
+      const copyProgress = smooth(clamp((position - arrivedAt) / ((nextArrival - arrivedAt) * .72)));
+      row.style.setProperty('--relief-pin-visible', position >= arrivedAt ? 1 : 0);
+      row.style.setProperty('--relief-copy-progress', copyProgress);
+      lineProgress += copyProgress;
+    });
+    list.style.setProperty('--relief-line-progress', lineProgress / rows.length);
+  };
+}

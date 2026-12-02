@@ -1,5 +1,6 @@
 import Lenis from './vendor/lenis-1.3.26.js';
-import { prepareStoryReveals } from './story-reveal.js?v=figma-relief';
+import { prepareStoryReveals } from './story-reveal.js?v=relief-sun';
+import { prepareReliefMotion } from './relief-motion.js?v=1';
 
 const portal = document.querySelector('.portal');
 const stage = portal.querySelector('.portal-stage');
@@ -42,6 +43,7 @@ let continueScrollAmount = 0;
 let continueShownByWheel = false;
 let continueHovered = false;
 let renderStoryReveals;
+let renderReliefMotion;
 
 function resetLoadingAppearance() {
   loader.style.removeProperty('opacity');
@@ -213,7 +215,9 @@ function renderPortal() {
   story.inert = phase === 'map';
   if (!reducedMotion.matches && (phase === 'story' || phase === 'leaving')) {
     renderStoryReveals ??= prepareStoryReveals(story);
+    renderReliefMotion ??= prepareReliefMotion(story);
     renderStoryReveals();
+    renderReliefMotion();
   }
   if (phase === 'story' && !reducedMotion.matches) {
     const {top, height} = trailChapter.getBoundingClientRect();

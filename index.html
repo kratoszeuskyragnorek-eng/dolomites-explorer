@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./assets/story/fonts/fonts.css?v=forum-jost">
   <link rel="stylesheet" href="./styles.css?v=figma-relief">
   <link rel="stylesheet" href="./journey.css?v=figma-relief">
-  <link rel="stylesheet" href="./make-it.css?v=figma-relief">
+  <link rel="stylesheet" href="./make-it.css?v=relief-sun">
   <script>
     if (new URLSearchParams(location.search).get('view') === 'map') {
       document.documentElement.classList.add('map-only');
@@ -119,10 +119,12 @@
 
     <div id="history" class="journey-only journey-story" tabindex="-1">
       <section class="chapter relief-chapter" aria-labelledby="relief-title" data-node-id="216:1121">
-        <img class="chapter-image" src="./assets/story/relief-landscape-base.png" alt="" loading="lazy" decoding="async">
-        <img class="relief-foreground" src="./assets/story/relief-landscape-foreground.svg" alt="" width="1442" height="418" loading="lazy" decoding="async">
+        <div class="relief-art" aria-hidden="true">
+          <img class="chapter-image" src="./assets/story/relief-landscape-base.png" alt="" loading="lazy" decoding="async">
+          <img class="relief-foreground" src="./assets/story/relief-landscape-foreground.svg" alt="" width="1442" height="418" loading="lazy" decoding="async">
+          <img class="relief-slope" src="./assets/story/relief-landscape-slope.svg" alt="" width="771" height="317" loading="lazy" decoding="async">
+        </div>
         <img class="relief-sun" src="./assets/story/relief-sun.svg" alt="" width="244" height="244" loading="lazy" decoding="async">
-        <img class="relief-slope" src="./assets/story/relief-landscape-slope.svg" alt="" width="771" height="317" loading="lazy" decoding="async">
         <div class="chapter-content">
           <h2 id="relief-title" data-reveal>Рельеф, который<br>меняется</h2>
           <p data-reveal>Доломиты кажутся неподвижными, но их рельеф продолжает меняться. Талая вода просачивается в трещины и при замерзании расширяет их. Постепенно от скал отделяются обломки, которые смещаются вниз и образуют осыпи.</p>
@@ -134,28 +136,28 @@
         <section class="relief-process" aria-labelledby="relief-process-title" data-node-id="216:1128">
           <h2 id="relief-process-title" data-reveal>Как это<br>работает?</h2>
           <ol class="relief-steps" role="list">
-            <li data-reveal>
+            <li>
               <img class="relief-step-pin" src="./assets/story/relief-process-pin.svg" width="43" height="67" alt="">
               <div>
                 <h3>Снег</h3>
                 <p>Таяние снега наполняет склон влагой и запускает движение воды.</p>
               </div>
             </li>
-            <li data-reveal>
+            <li>
               <img class="relief-step-pin" src="./assets/story/relief-process-pin.svg" width="43" height="67" alt="">
               <div>
                 <h3>Вода</h3>
                 <p>Талая и дождевая вода проникает в поры и трещины горной породы.</p>
               </div>
             </li>
-            <li data-reveal>
+            <li>
               <img class="relief-step-pin" src="./assets/story/relief-process-pin.svg" width="43" height="67" alt="">
               <div>
                 <h3>Лёд</h3>
                 <p>При замерзании вода расширяется. Повторение этих циклов постепенно расширяет трещины.</p>
               </div>
             </li>
-            <li data-reveal>
+            <li>
               <img class="relief-step-pin" src="./assets/story/relief-process-pin.svg" width="43" height="67" alt="">
               <div>
                 <h3>Осыпь</h3>
@@ -292,7 +294,7 @@
     </div>
   </main>
 
-  <script type="module" src="./journey.js?v=figma-relief"></script>
+  <script type="module" src="./journey.js?v=relief-sun"></script>
   <script type="module" src="./route-picker.js?v=smooth-route-gallery"></script>
 </body>
 </html>
