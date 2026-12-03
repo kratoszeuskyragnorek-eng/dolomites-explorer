@@ -158,17 +158,17 @@
   top: var(--topography-inset);
   left: 0;
   width: 115.41%;
-  height: calc(100% - var(--topography-inset));
+  height: var(--relief-topography-height, calc(100% - var(--topography-inset)));
   opacity: .38;
   pointer-events: none;
 }
 
 .relief-route-line {
   position: absolute;
-  z-index: -1;
+  z-index: -2;
   top: var(--relief-route-top, 0px);
   left: 13.5935%;
-  width: 55.4651%;
+  width: 55.4899%;
   height: var(--relief-route-height, 0px);
   pointer-events: none;
   visibility: hidden;
@@ -412,6 +412,7 @@
 .route-gallery figcaption {
   width: 100%;
   padding: 0 clamp(12px, 1.67vw, 24px) clamp(40px, 5.77vw, 83px);
+  color: #f6f0e6;
 }
 
 .route-gallery .gallery-panel figcaption h3 {

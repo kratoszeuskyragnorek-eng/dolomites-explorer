@@ -4,6 +4,9 @@ import { prepareRouteStroke } from './relief-route.js?v=1';
 const mix = (from, to, amount) => from + (to - from) * amount;
 const clamp = value => Math.min(1, Math.max(0, value));
 const smooth = progress => progress * progress * (3 - 2 * progress);
+// In the 1440px Figma frame, the route cards end at y=6272.
+const routeAtGalleryBottom = (6272 - 4779.375) / 1935.09;
+const topographyAtGalleryBottom = (6272 - 4001) / 2965;
 
 function easeStart(progress) {
   const ramp = clamp(progress / .28);
@@ -39,6 +42,8 @@ export function prepareReliefMotion(story) {
   const reading = process.closest('.relief-reading');
   const routeLine = reading.querySelector('.relief-route-line');
   const renderRouteStroke = prepareRouteStroke(routeLine);
+  const topography = reading.querySelector('.relief-reading-image');
+  const gallery = reading.querySelector('.route-gallery');
   const manifesto = reading.querySelector('#pause-title');
   const rows = Array.from(list.children, row => ({row, pin: row.querySelector('.relief-step-pin')}));
   let light;
@@ -55,9 +60,15 @@ export function prepareReliefMotion(story) {
     const endInset = Math.max(processBox.height * 50 / 813, chapterBox.width <= 660 ? fullSize / 2 + 10 : 0);
     const lowerSunY = processBox.bottom - endInset;
     const routeStart = lowerSunY + fullSize * .35;
-    const routeEnd = manifesto.getBoundingClientRect().top - Math.max(18, processBox.width * 20 / 1440);
-    const routeHeight = Math.max(0, routeEnd - routeStart);
-    routeLine.style.setProperty('--relief-route-top', `${routeStart - reading.getBoundingClientRect().top}px`);
+    const readingTop = reading.getBoundingClientRect().top;
+    const galleryBottom = gallery.getBoundingClientRect().bottom;
+    const wideGallery = window.innerWidth > 850;
+    const routeHeight = wideGallery
+      ? (galleryBottom - routeStart) / routeAtGalleryBottom
+      : manifesto.getBoundingClientRect().top - 18 - routeStart;
+    const topographyHeight = (galleryBottom - topography.getBoundingClientRect().top) / topographyAtGalleryBottom;
+    reading.style.setProperty('--relief-topography-height', wideGallery ? `${topographyHeight}px` : '');
+    routeLine.style.setProperty('--relief-route-top', `${routeStart - readingTop}px`);
     routeLine.style.setProperty('--relief-route-height', `${routeHeight}px`);
     renderRouteStroke(animated ? (viewHeight / 2 - routeStart) / Math.max(1, routeHeight) : 1);
     if (!animated) return;
