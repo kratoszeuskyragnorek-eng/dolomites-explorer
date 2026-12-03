@@ -1,4 +1,4 @@
-import { prepareReliefLight } from './relief-light.js?v=2';
+import { prepareReliefLight } from './relief-light.js?v=orange-sun';
 import { prepareRouteStroke } from './relief-route.js?v=1';
 
 const mix = (from, to, amount) => from + (to - from) * amount;
