@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./assets/story/fonts/fonts.css?v=forum-jost">
   <link rel="stylesheet" href="./styles.css?v=figma-relief">
   <link rel="stylesheet" href="./journey.css?v=figma-relief">
-  <link rel="stylesheet" href="./make-it.css?v=pin-ripple">
+  <link rel="stylesheet" href="./make-it.css?v=sun-rays">
   <script>
     if (new URLSearchParams(location.search).get('view') === 'map') {
       document.documentElement.classList.add('map-only');
@@ -124,8 +124,12 @@
           <img class="relief-foreground" src="./assets/story/relief-landscape-foreground.svg" alt="" width="1442" height="418" loading="lazy" decoding="async">
           <img class="relief-slope" src="./assets/story/relief-landscape-slope.svg" alt="" width="771" height="317" loading="lazy" decoding="async">
         </div>
-        <img class="relief-sun" src="./assets/story/relief-sun.svg" alt="" width="244" height="244" loading="lazy" decoding="async">
-        <img class="relief-sun relief-sun-front" src="./assets/story/relief-sun.svg" alt="" width="244" height="244" loading="lazy" decoding="async">
+        <div class="relief-sun" aria-hidden="true">
+          <img src="./assets/story/relief-sun.svg" alt="" width="244" height="244" loading="lazy" decoding="async">
+        </div>
+        <div class="relief-sun relief-sun-front" aria-hidden="true">
+          <img src="./assets/story/relief-sun.svg" alt="" width="244" height="244" loading="lazy" decoding="async">
+        </div>
         <div class="chapter-content">
           <h2 id="relief-title" data-reveal>Рельеф, который<br>меняется</h2>
           <p data-reveal>Доломиты кажутся неподвижными, но их рельеф продолжает меняться. Талая вода просачивается в трещины и при замерзании расширяет их. Постепенно от скал отделяются обломки, которые смещаются вниз и образуют осыпи.</p>
@@ -295,7 +299,7 @@
     </div>
   </main>
 
-  <script type="module" src="./journey.js?v=pin-ripple"></script>
+  <script type="module" src="./journey.js?v=sun-rays"></script>
   <script type="module" src="./route-picker.js?v=smooth-route-gallery"></script>
 </body>
 </html>

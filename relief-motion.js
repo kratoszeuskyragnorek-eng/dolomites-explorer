@@ -84,6 +84,9 @@ export function prepareReliefMotion(story) {
     chapter.style.setProperty('--relief-sun-offset', `${point.x - origin.x}px ${point.y - origin.y}px`);
     chapter.style.setProperty('--relief-sun-scale', point.diameter / fullSize);
     chapter.style.setProperty('--relief-front-opacity', smooth(clamp((approach - .18) / .26)));
+    const light = clamp((point.diameter - first.diameter) / Math.max(1, fullSize - first.diameter));
+    // Keep the rays unobtrusive over the text and topographic background at the lower stop.
+    chapter.style.setProperty('--relief-light', smooth(light) * (approach < 1 ? 1 : .56));
 
     let lineProgress = 0;
     rows.forEach(({row}, index) => {
