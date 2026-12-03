@@ -2,6 +2,11 @@ const mix = (from, to, amount) => from + (to - from) * amount;
 const clamp = value => Math.min(1, Math.max(0, value));
 const smooth = progress => progress * progress * (3 - 2 * progress);
 
+function easeStart(progress) {
+  const ramp = clamp(progress / .28);
+  return progress * ramp * (2 - ramp);
+}
+
 function cubic(from, control1, control2, to, amount) {
   const remaining = 1 - amount;
   return remaining ** 3 * from + 3 * remaining ** 2 * amount * control1 +
@@ -15,9 +20,10 @@ function followPins(stops, position) {
   const to = stops[nextIndex];
   const travel = (position - from.at) / (to.at - from.at);
   const growth = smooth(clamp((travel - .25) / .75));
+  const descent = nextIndex === stops.length - 1 ? 1 - easeStart(1 - travel) : travel;
   return {
     x: mix(from.x, to.x, growth),
-    y: mix(from.y, to.y, travel),
+    y: mix(from.y, to.y, descent),
     diameter: mix(from.diameter, to.diameter, growth)
   };
 }
@@ -51,7 +57,7 @@ export function prepareReliefMotion(story) {
     });
     const first = pins[0];
     const distance = first.y - origin.y;
-    const firstArrival = Math.max(chapterTop + Math.max(180, viewHeight * .32), first.y - viewHeight * .46);
+    const firstArrival = Math.max(chapterTop + Math.max(220, viewHeight * .38), first.y - viewHeight * .42);
     const descent = .8;
     const arrivals = pins.map(pin => ({...pin, at: firstArrival + (pin.y - first.y) * descent}));
     // The lower sun's center in the 1440 × 813 reference is (694, 763).
@@ -65,7 +71,7 @@ export function prepareReliefMotion(story) {
     };
 
     const approachLength = firstArrival - chapterTop;
-    const approach = clamp((position - chapterTop) / approachLength);
+    const approach = easeStart(clamp((position - chapterTop) / approachLength));
     const lift = Math.min(chapterBox.height * .34, distance * .58);
     const point = approach < 1 ? {
       x: cubic(origin.x, mix(origin.x, first.x, .34), first.x, first.x, approach),
@@ -73,16 +79,23 @@ export function prepareReliefMotion(story) {
       diameter: mix(fullSize, first.diameter, smooth(clamp(approach / .9)))
     } : followPins([...arrivals, destination], position);
 
-    chapter.toggleAttribute('data-sun-in-front', approach >= .29);
-    sun.style.setProperty('--relief-sun-offset', `${point.x - origin.x}px ${point.y - origin.y}px`);
-    sun.style.setProperty('--relief-sun-scale', point.diameter / fullSize);
+    // The two copies share a transform so only the part behind the slope fades into view.
+    chapter.style.setProperty('--relief-sun-offset', `${point.x - origin.x}px ${point.y - origin.y}px`);
+    chapter.style.setProperty('--relief-sun-scale', point.diameter / fullSize);
+    chapter.style.setProperty('--relief-front-opacity', smooth(clamp((approach - .18) / .26)));
 
     let lineProgress = 0;
+    const rippleLength = Math.min(160, Math.max(110, viewHeight * .16));
     rows.forEach(({row}, index) => {
       const arrivedAt = arrivals[index].at;
       const nextArrival = (arrivals[index + 1] ?? destination).at;
-      const copyProgress = smooth(clamp((position - arrivedAt) / ((nextArrival - arrivedAt) * .72)));
-      row.style.setProperty('--relief-pin-visible', position >= arrivedAt ? 1 : 0);
+      const elapsed = position - arrivedAt;
+      const copyProgress = smooth(clamp(elapsed / ((nextArrival - arrivedAt) * .72)));
+      const rippleProgress = clamp(elapsed / rippleLength);
+      const remaining = 1 - rippleProgress;
+      row.style.setProperty('--relief-pin-opacity', smooth(clamp(elapsed / 20)));
+      row.style.setProperty('--relief-ripple-spread', 1 - remaining ** 2);
+      row.style.setProperty('--relief-ripple-opacity', .9 * clamp(elapsed / 10) * remaining ** 1.25);
       row.style.setProperty('--relief-copy-progress', copyProgress);
       lineProgress += copyProgress;
     });
