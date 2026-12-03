@@ -1,3 +1,5 @@
+import { prepareReliefLight } from './relief-light.js?v=1';
+
 const mix = (from, to, amount) => from + (to - from) * amount;
 const clamp = value => Math.min(1, Math.max(0, value));
 const smooth = progress => progress * progress * (3 - 2 * progress);
@@ -31,6 +33,7 @@ function followPins(stops, position) {
 export function prepareReliefMotion(story) {
   const chapter = story.querySelector('.relief-chapter');
   const sun = chapter.querySelector('.relief-sun');
+  const light = prepareReliefLight(chapter.querySelector('.relief-light'));
   const list = story.querySelector('.relief-steps');
   const process = list.closest('.relief-process');
   const rows = Array.from(list.children, row => ({row, pin: row.querySelector('.relief-step-pin')}));
@@ -84,9 +87,16 @@ export function prepareReliefMotion(story) {
     chapter.style.setProperty('--relief-sun-offset', `${point.x - origin.x}px ${point.y - origin.y}px`);
     chapter.style.setProperty('--relief-sun-scale', point.diameter / fullSize);
     chapter.style.setProperty('--relief-front-opacity', smooth(clamp((approach - .18) / .26)));
-    const light = clamp((point.diameter - first.diameter) / Math.max(1, fullSize - first.diameter));
-    // Keep the rays unobtrusive over the text and topographic background at the lower stop.
-    chapter.style.setProperty('--relief-light', smooth(light) * (approach < 1 ? 1 : .56));
+    light?.({
+      width: chapterBox.width,
+      height: chapterBox.height,
+      x: point.x - chapterBox.left,
+      y: point.y - chapterTop,
+      radius: point.diameter / 2,
+      strength: chapterBox.bottom > 0 && chapterBox.top < viewHeight
+        ? 1 - smooth(clamp((approach - .48) / .45))
+        : 0
+    });
 
     let lineProgress = 0;
     rows.forEach(({row}, index) => {

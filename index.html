@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./assets/story/fonts/fonts.css?v=forum-jost">
   <link rel="stylesheet" href="./styles.css?v=figma-relief">
   <link rel="stylesheet" href="./journey.css?v=figma-relief">
-  <link rel="stylesheet" href="./make-it.css?v=sun-rays">
+  <link rel="stylesheet" href="./make-it.css?v=atmospheric-light">
   <script>
     if (new URLSearchParams(location.search).get('view') === 'map') {
       document.documentElement.classList.add('map-only');
@@ -121,6 +121,7 @@
       <section class="chapter relief-chapter" aria-labelledby="relief-title" data-node-id="216:1121">
         <div class="relief-art" aria-hidden="true">
           <img class="chapter-image" src="./assets/story/relief-landscape-base.png" alt="" loading="lazy" decoding="async">
+          <canvas class="relief-light"></canvas>
           <img class="relief-foreground" src="./assets/story/relief-landscape-foreground.svg" alt="" width="1442" height="418" loading="lazy" decoding="async">
           <img class="relief-slope" src="./assets/story/relief-landscape-slope.svg" alt="" width="771" height="317" loading="lazy" decoding="async">
         </div>
@@ -299,7 +300,7 @@
     </div>
   </main>
 
-  <script type="module" src="./journey.js?v=sun-rays"></script>
+  <script type="module" src="./journey.js?v=atmospheric-light"></script>
   <script type="module" src="./route-picker.js?v=smooth-route-gallery"></script>
 </body>
 </html>
