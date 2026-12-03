@@ -680,11 +680,14 @@ html:not(.map-only) #explorer:fullscreen {
   }
 
   .journey-story [data-story-reveal="gallery-panel"][data-story-pending] {
+    --rise-progress: var(--story-reveal-progress);
+    --rise-ease: calc(var(--rise-progress) * var(--rise-progress) * (3 - 2 * var(--rise-progress)));
     --growth: clamp(0, var(--story-reveal-progress) / .72, 1);
     --settle: clamp(0, (var(--story-reveal-progress) - .72) / .28, 1);
     --grow-ease: calc(var(--growth) * var(--growth) * (3 - 2 * var(--growth)));
     --settle-ease: calc(var(--settle) * var(--settle) * (3 - 2 * var(--settle)));
     opacity: clamp(0, var(--story-reveal-progress) / .8, 1);
+    translate: 0 calc(clamp(58px, min(13vh, 10vw), 132px) * (1 - var(--rise-ease)));
     scale: calc(.88 + .144 * var(--grow-ease) - .024 * var(--settle-ease));
   }
 

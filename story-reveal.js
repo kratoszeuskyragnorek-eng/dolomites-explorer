@@ -64,6 +64,7 @@ export function prepareStoryReveals(story) {
 
   return () => {
     const viewportHeight = window.innerHeight;
+    const galleryStagger = Math.min(viewportHeight * .115, window.innerWidth * .16);
     const position = window.scrollY;
     const endOfPage = document.documentElement.scrollHeight - viewportHeight;
     const changes = [];
@@ -72,10 +73,10 @@ export function prepareStoryReveals(story) {
     for (const entry of entries) {
       const {element, isHeading, isControl, isGalleryPanel, reversible, order} = entry;
       if (!reversible && entry.progress === 1) continue;
-      const top = layoutTop(element) + order * (isGalleryPanel ? viewportHeight * .04 : 8);
+      const top = layoutTop(element) + order * (isGalleryPanel ? galleryStagger : 8);
       const revealStart = isGalleryPanel ? .96 : isHeading ? .85 : .98;
       const naturalStart = top - viewportHeight * revealStart;
-      const revealEnd = isGalleryPanel ? .48 : isControl ? .78 : .64;
+      const revealEnd = isGalleryPanel ? .6 : isControl ? .78 : .64;
       const naturalEnd = isHeading
         ? top + element.offsetHeight - viewportHeight * .65
         : top - viewportHeight * revealEnd;
