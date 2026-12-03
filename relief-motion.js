@@ -1,4 +1,5 @@
 import { prepareReliefLight } from './relief-light.js?v=2';
+import { prepareRouteStroke } from './relief-route.js?v=1';
 
 const mix = (from, to, amount) => from + (to - from) * amount;
 const clamp = value => Math.min(1, Math.max(0, value));
@@ -37,6 +38,7 @@ export function prepareReliefMotion(story) {
   const process = list.closest('.relief-process');
   const reading = process.closest('.relief-reading');
   const routeLine = reading.querySelector('.relief-route-line');
+  const renderRouteStroke = prepareRouteStroke(routeLine);
   const manifesto = reading.querySelector('#pause-title');
   const rows = Array.from(list.children, row => ({row, pin: row.querySelector('.relief-step-pin')}));
   let light;
@@ -55,10 +57,9 @@ export function prepareReliefMotion(story) {
     const routeStart = lowerSunY + fullSize * .35;
     const routeEnd = manifesto.getBoundingClientRect().top - Math.max(18, processBox.width * 20 / 1440);
     const routeHeight = Math.max(0, routeEnd - routeStart);
-    const reveal = Math.max(0, Math.min(routeHeight + 4, viewHeight / 2 - routeStart));
     routeLine.style.setProperty('--relief-route-top', `${routeStart - reading.getBoundingClientRect().top}px`);
     routeLine.style.setProperty('--relief-route-height', `${routeHeight}px`);
-    routeLine.style.setProperty('--relief-route-reveal', `${reveal}px`);
+    renderRouteStroke(animated ? (viewHeight / 2 - routeStart) / Math.max(1, routeHeight) : 1);
     if (!animated) return;
 
     if (light === undefined) light = prepareReliefLight(chapter.querySelector('.relief-light'));

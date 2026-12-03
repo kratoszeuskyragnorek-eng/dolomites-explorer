@@ -171,16 +171,10 @@
   width: 55.4651%;
   height: var(--relief-route-height, 0px);
   pointer-events: none;
+  visibility: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .relief-route-line {
-    mask-image: linear-gradient(
-      #000 max(0px, calc(var(--relief-route-reveal, 0px) - 4px)),
-      transparent var(--relief-route-reveal, 0px)
-    );
-  }
-}
+.relief-route-line[data-stroke-ready] { visibility: visible; }
 
 .relief-process {
   --step-column-gap: clamp(28px, 3.472vw, 50px);
@@ -351,6 +345,15 @@
 
 .gallery-chapter {
   padding: clamp(60px, 8.333vw, 120px) 5vw;
+}
+
+@media (min-width: 851px) {
+  .gallery-chapter {
+    --gallery-padding: clamp(60px, 8.333vw, 120px);
+    --gallery-rise: clamp(24px, 3.472vw, 50px);
+    padding-block: calc(var(--gallery-padding) - var(--gallery-rise))
+                   calc(var(--gallery-padding) + var(--gallery-rise));
+  }
 }
 
 .gallery-chapter h2 {
