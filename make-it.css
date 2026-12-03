@@ -530,7 +530,7 @@
   display: grid;
   justify-items: center;
   gap: clamp(48px, 6.46vw, 93px);
-  padding: clamp(100px, 14.44vw, 208px) 5vw clamp(82px, 11.875vw, 171px);
+  padding: clamp(100px, 14.44vw, 208px) 5vw var(--route-footer-gap, clamp(82px, 11.875vw, 171px));
 }
 
 @media (min-width: 760px) {

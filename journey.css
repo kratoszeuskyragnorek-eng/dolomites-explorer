@@ -552,6 +552,33 @@ html:not(.map-only) #explorer:fullscreen {
   object-fit: cover;
 }
 
+@media (min-width: 1441px) {
+  .route-landscape {
+    /* The Figma form ends at y=8901, and the footer begins at y=9319. */
+    --route-footer-gap: calc(100vw * 418 / 1440);
+    grid-template-rows: calc(100vw * 476 / 1440) auto;
+    min-height: 0;
+  }
+
+  .route-landscape-image {
+    bottom: auto;
+    height: max(100%, calc(100vw * 2009 / 1440));
+    object-position: center top;
+  }
+
+  .route-landscape::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    box-sizing: content-box;
+    height: calc(100vw * 131 / 1440);
+    border-bottom: calc(100vw * 58 / 1440) solid #fff;
+    background: url('./assets/story/route-footer-edge.svg') center / 100% 100% no-repeat content-box;
+    pointer-events: none;
+  }
+}
+
 .trail-chapter {
   position: relative;
 }
