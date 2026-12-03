@@ -558,7 +558,8 @@ html:not(.map-only) #explorer:fullscreen {
 
 .trail-outline {
   position: absolute;
-  inset: 0;
+  /* The Figma stroke is at +331.174, compared with +127 in this viewBox. */
+  inset: calc(100% * 204.174 / 476) 0 auto;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -567,7 +568,7 @@ html:not(.map-only) #explorer:fullscreen {
 @media (prefers-reduced-motion: no-preference) {
   .trail-outline path {
     stroke-dasharray: 1;
-    stroke-dashoffset: var(--trail-dash-offset, 0);
+    stroke-dashoffset: var(--trail-dash-offset, 1);
   }
 }
 

@@ -22,6 +22,8 @@ const interpolate = (from, to, amount) => from + (to - from) * amount;
 const minimumLoadingMs = 1800;
 const loadingColorTransitionMs = 2000;
 const loadingFadeMs = 900;
+const trailDelayMs = 1500;
+const trailCatchUpMs = 560;
 const mapReturnViewportRatio = .20;
 const continueHoverStart = .9;
 const continueScrollWindowMs = 650;
@@ -44,6 +46,8 @@ let continueShownByWheel = false;
 let continueHovered = false;
 let renderStoryReveals;
 let renderReliefMotion;
+let trailDelayTimer = 0;
+let trailRevealStarted;
 
 function resetLoadingAppearance() {
   loader.style.removeProperty('opacity');
@@ -147,6 +151,27 @@ function ease(start, end, progress) {
   return t * t * (3 - 2 * t);
 }
 
+function renderDarkTrail() {
+  const {top, height} = trailChapter.getBoundingClientRect();
+  const scrollProgress = Math.max(0, Math.min(1, (window.innerHeight - top) / Math.max(1, height)));
+  if (scrollProgress === 0) {
+    clearTimeout(trailDelayTimer);
+    trailDelayTimer = 0;
+    trailRevealStarted = undefined;
+  } else if (!trailDelayTimer && trailRevealStarted === undefined) {
+    trailDelayTimer = window.setTimeout(() => {
+      trailDelayTimer = 0;
+      trailRevealStarted = performance.now();
+      requestPortalFrame();
+    }, trailDelayMs);
+  }
+  const reveal = trailRevealStarted === undefined
+    ? 0
+    : ease(trailRevealStarted, trailRevealStarted + trailCatchUpMs, performance.now());
+  trailChapter.style.setProperty('--trail-dash-offset', 1 - scrollProgress * reveal);
+  if (trailRevealStarted !== undefined && reveal < 1) requestPortalFrame();
+}
+
 function frameOpening(progress) {
   const scene = stage.getBoundingClientRect();
   const figure = aperture.getBoundingClientRect();
@@ -222,9 +247,7 @@ function renderPortal() {
     renderReliefMotion(!reducedMotion.matches);
   }
   if (phase === 'story' && !reducedMotion.matches) {
-    const {top, height} = trailChapter.getBoundingClientRect();
-    const trailProgress = Math.max(0, Math.min(1, (window.innerHeight - top) / height));
-    trailChapter.style.setProperty('--trail-dash-offset', 1 - trailProgress);
+    renderDarkTrail();
   }
 }
 
