@@ -15,6 +15,7 @@ const loadingMessage = document.getElementById('loading-message');
 const loadingAnnouncement = document.getElementById('loading-announcement');
 const story = document.querySelector('.journey-story');
 const trailChapter = document.querySelector('.trail-chapter');
+const darkTrail = trailChapter.querySelector('path');
 const root = document.documentElement;
 const mapOnly = root.classList.contains('map-only');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -22,8 +23,6 @@ const interpolate = (from, to, amount) => from + (to - from) * amount;
 const minimumLoadingMs = 1800;
 const loadingColorTransitionMs = 2000;
 const loadingFadeMs = 900;
-const trailDelayMs = 1500;
-const trailCatchUpMs = 560;
 const mapReturnViewportRatio = .20;
 const continueHoverStart = .9;
 const continueScrollWindowMs = 650;
@@ -46,8 +45,6 @@ let continueShownByWheel = false;
 let continueHovered = false;
 let renderStoryReveals;
 let renderReliefMotion;
-let trailDelayTimer = 0;
-let trailRevealStarted;
 
 function resetLoadingAppearance() {
   loader.style.removeProperty('opacity');
@@ -152,24 +149,11 @@ function ease(start, end, progress) {
 }
 
 function renderDarkTrail() {
-  const {top, height} = trailChapter.getBoundingClientRect();
-  const scrollProgress = Math.max(0, Math.min(1, (window.innerHeight - top) / Math.max(1, height)));
-  if (scrollProgress === 0) {
-    clearTimeout(trailDelayTimer);
-    trailDelayTimer = 0;
-    trailRevealStarted = undefined;
-  } else if (!trailDelayTimer && trailRevealStarted === undefined) {
-    trailDelayTimer = window.setTimeout(() => {
-      trailDelayTimer = 0;
-      trailRevealStarted = performance.now();
-      requestPortalFrame();
-    }, trailDelayMs);
-  }
-  const reveal = trailRevealStarted === undefined
-    ? 0
-    : ease(trailRevealStarted, trailRevealStarted + trailCatchUpMs, performance.now());
-  trailChapter.style.setProperty('--trail-dash-offset', 1 - scrollProgress * reveal);
-  if (trailRevealStarted !== undefined && reveal < 1) requestPortalFrame();
+  const {top} = darkTrail.getBoundingClientRect();
+  const start = window.innerHeight * .82;
+  const end = window.innerHeight * .14;
+  const progress = Math.max(0, Math.min(1, (start - top) / (start - end)));
+  trailChapter.style.setProperty('--trail-dash-offset', 1 - progress);
 }
 
 function frameOpening(progress) {
