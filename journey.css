@@ -371,7 +371,7 @@ html:not(.map-only) #explorer:fullscreen {
   margin: 6px 0 7px;
   font: 400 46px/1 var(--font-heading);
   letter-spacing: -1.5px;
-  text-shadow: 0 2px 14px #263d2b55;
+  color: #000;
 }
 
 .journey-story {
