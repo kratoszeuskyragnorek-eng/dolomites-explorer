@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./assets/story/fonts/fonts.css?v=forum-jost">
   <link rel="stylesheet" href="./styles.css?v=figma-relief">
   <link rel="stylesheet" href="./journey.css?v=footer-spacing">
-  <link rel="stylesheet" href="./make-it.css?v=footer-spacing">
+  <link rel="stylesheet" href="./make-it.css?v=footer-columns">
   <script>
     if (new URLSearchParams(location.search).get('view') === 'map') {
       document.documentElement.classList.add('map-only');
@@ -291,12 +291,12 @@
               <a href="#explorer">Итальянские Доломиты</a>
               <a href="#guides">Однодневный маршрут</a>
             </nav>
-          </div>
-          <p class="footer-note">Доступность маршрутов уточняй у местных служб</p>
-          <div class="footer-meta">
-            <p>Маршрут в движении</p>
-            <p>Научно-популярный проект</p>
-            <p><a href="#sources">Источники</a><a href="#trail-rules">Правила похода</a></p>
+            <nav class="footer-project" aria-label="О проекте">
+              <p>Маршрут в движении</p>
+              <p>Научно-популярный проект</p>
+              <a href="#sources">Источники</a>
+              <a href="#trail-rules">Правила похода</a>
+            </nav>
           </div>
           <p class="footer-wordmark" aria-hidden="true">МАРШРУТ</p>
         </div>
