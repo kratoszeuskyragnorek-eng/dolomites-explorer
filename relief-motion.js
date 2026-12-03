@@ -33,19 +33,35 @@ function followPins(stops, position) {
 export function prepareReliefMotion(story) {
   const chapter = story.querySelector('.relief-chapter');
   const sun = chapter.querySelector('.relief-sun');
-  const light = prepareReliefLight(chapter.querySelector('.relief-light'));
   const list = story.querySelector('.relief-steps');
   const process = list.closest('.relief-process');
+  const reading = process.closest('.relief-reading');
+  const routeLine = reading.querySelector('.relief-route-line');
+  const manifesto = reading.querySelector('#pause-title');
   const rows = Array.from(list.children, row => ({row, pin: row.querySelector('.relief-step-pin')}));
+  let light;
   let previousPosition;
 
-  return () => {
+  return animated => {
     const position = window.scrollY;
     const viewHeight = window.innerHeight;
     const chapterBox = chapter.getBoundingClientRect();
     const chapterTop = position + chapterBox.top;
     const processBox = process.getBoundingClientRect();
     const fullSize = sun.offsetWidth;
+    // The lower sun's center in the 1440 × 813 reference is (694, 763).
+    const endInset = Math.max(processBox.height * 50 / 813, chapterBox.width <= 660 ? fullSize / 2 + 10 : 0);
+    const lowerSunY = processBox.bottom - endInset;
+    const routeStart = lowerSunY + fullSize * .35;
+    const routeEnd = manifesto.getBoundingClientRect().top - Math.max(18, processBox.width * 20 / 1440);
+    const routeHeight = Math.max(0, routeEnd - routeStart);
+    const reveal = Math.max(0, Math.min(routeHeight + 4, viewHeight / 2 - routeStart));
+    routeLine.style.setProperty('--relief-route-top', `${routeStart - reading.getBoundingClientRect().top}px`);
+    routeLine.style.setProperty('--relief-route-height', `${routeHeight}px`);
+    routeLine.style.setProperty('--relief-route-reveal', `${reveal}px`);
+    if (!animated) return;
+
+    if (light === undefined) light = prepareReliefLight(chapter.querySelector('.relief-light'));
     const origin = {
       x: chapterBox.left + sun.offsetLeft + fullSize / 2,
       y: chapterTop + sun.offsetTop + fullSize / 2
@@ -64,9 +80,7 @@ export function prepareReliefMotion(story) {
     const firstArrival = Math.max(chapterTop + Math.max(220, viewHeight * .38), first.y - viewHeight * .42);
     const descent = .8;
     const arrivals = pins.map(pin => ({...pin, at: firstArrival + (pin.y - first.y) * descent}));
-    // The lower sun's center in the 1440 × 813 reference is (694, 763).
-    const endInset = Math.max(processBox.height * 50 / 813, chapterBox.width <= 660 ? fullSize / 2 + 10 : 0);
-    const endY = position + processBox.bottom - endInset;
+    const endY = position + lowerSunY;
     const destination = {
       x: processBox.left + processBox.width * 694 / 1440,
       y: endY,

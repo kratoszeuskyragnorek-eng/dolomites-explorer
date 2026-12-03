@@ -1,6 +1,6 @@
 import Lenis from './vendor/lenis-1.3.26.js';
 import { prepareStoryReveals } from './story-reveal.js?v=relief-photo-ready';
-import { prepareReliefMotion } from './relief-motion.js?v=relief-photo-ready';
+import { prepareReliefMotion } from './relief-motion.js?v=relief-route';
 
 const portal = document.querySelector('.portal');
 const stage = portal.querySelector('.portal-stage');
@@ -213,11 +213,13 @@ function renderPortal() {
   stage.classList.toggle('is-through', through);
   explorer.inert = phase !== 'map';
   story.inert = phase === 'map';
-  if (!reducedMotion.matches && (phase === 'story' || phase === 'leaving')) {
-    renderStoryReveals ??= prepareStoryReveals(story);
+  if (phase === 'story' || phase === 'leaving') {
+    if (!reducedMotion.matches) {
+      renderStoryReveals ??= prepareStoryReveals(story);
+      renderStoryReveals();
+    }
     renderReliefMotion ??= prepareReliefMotion(story);
-    renderStoryReveals();
-    renderReliefMotion();
+    renderReliefMotion(!reducedMotion.matches);
   }
   if (phase === 'story' && !reducedMotion.matches) {
     const {top, height} = trailChapter.getBoundingClientRect();
