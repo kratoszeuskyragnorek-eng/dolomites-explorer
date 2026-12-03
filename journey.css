@@ -675,6 +675,10 @@ html:not(.map-only) #explorer:fullscreen {
     translate: 0 calc(24px * (1 - var(--story-reveal-progress)));
   }
 
+  .journey-story .gallery-panel[data-story-reveal="gallery-panel"] {
+    transition-property: flex-grow, flex-basis;
+  }
+
   .journey-story [data-story-reveal="gallery-panel"][data-story-pending] {
     --growth: clamp(0, var(--story-reveal-progress) / .72, 1);
     --settle: clamp(0, (var(--story-reveal-progress) - .72) / .28, 1);
