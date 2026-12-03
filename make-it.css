@@ -613,7 +613,21 @@
 }
 
 .route-form-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .25em;
   text-decoration: none;
+}
+
+.route-form-links svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .route-result {

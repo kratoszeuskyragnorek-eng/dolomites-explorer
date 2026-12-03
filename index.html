@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./assets/story/fonts/fonts.css?v=forum-jost">
   <link rel="stylesheet" href="./styles.css?v=figma-relief">
   <link rel="stylesheet" href="./journey.css?v=gallery-scale-scroll">
-  <link rel="stylesheet" href="./make-it.css?v=footer-columns">
+  <link rel="stylesheet" href="./make-it.css?v=footer-columns-route-icons">
   <script>
     if (new URLSearchParams(location.search).get('view') === 'map') {
       document.documentElement.classList.add('map-only');
@@ -254,8 +254,14 @@
                 <label class="wide-field">Формат<select name="format"><option value="">Самостоятельно / с гидом</option><option value="self">Самостоятельно</option><option value="guide">С гидом</option></select></label>
                 <label class="wide-field">Точка старта<select name="start"><option value="">Корвара / Кольфоско</option><option value="corvara">Корвара</option><option value="colfosco">Кольфоско</option><option value="valparola">Перевал Вальпарола</option></select></label>
                 <div class="route-form-links">
-                  <a href="https://www.altabadia.org/en/dolomites/mountain-guides-alta-badia-dolomites">Найти гида <span aria-hidden="true">↗️</span></a>
-                  <a href="#trail-rules">Правила похода <span aria-hidden="true">↗️</span></a>
+                  <a href="https://www.altabadia.org/en/dolomites/mountain-guides-alta-badia-dolomites">
+                    Найти гида
+                    <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m3 9 6-6M4 3h5v5"/></svg>
+                  </a>
+                  <a href="#trail-rules">
+                    Правила похода
+                    <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m3 9 6-6M4 3h5v5"/></svg>
+                  </a>
                 </div>
               </div>
               <div class="route-result">
