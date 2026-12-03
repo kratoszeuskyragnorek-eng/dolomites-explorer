@@ -54,12 +54,12 @@ export function prepareStoryReveals(story) {
     const isHeading = element.matches('h2');
     if (!isBlock && !isMedia && !splitWords(element)) continue;
 
-    const role = isMedia ? 'media' : isBlock ? 'block' : isHeading ? 'heading' : isControl ? 'control' : 'copy';
-    const reversible = isHeading || (role === 'copy' && element.matches('p'));
+    const isGalleryPanel = Boolean(panel);
+    const role = isGalleryPanel ? 'gallery-panel' : isMedia ? 'media' : isBlock ? 'block' : isHeading ? 'heading' : isControl ? 'control' : 'copy';
+    const reversible = isHeading || isGalleryPanel || (role === 'copy' && element.matches('p'));
     element.dataset.storyReveal = role;
     const order = element.matches(staggerSelector) ? Array.from(element.parentElement.children).indexOf(element) : 0;
-    const stagger = (panel ? 24 : 8) * order;
-    entries.push({element, isHeading, isControl, isGalleryPanel: Boolean(panel), reversible, stagger, progress: -1});
+    entries.push({element, isHeading, isControl, isGalleryPanel, reversible, order, progress: -1});
   }
 
   return () => {
@@ -70,10 +70,11 @@ export function prepareStoryReveals(story) {
 
     // Read layout positions before updating presentation. Moving elements keep the same scroll range.
     for (const entry of entries) {
-      const {element, isHeading, isControl, isGalleryPanel, reversible, stagger} = entry;
+      const {element, isHeading, isControl, isGalleryPanel, reversible, order} = entry;
       if (!reversible && entry.progress === 1) continue;
-      const top = layoutTop(element) + stagger;
-      const naturalStart = top - viewportHeight * (isHeading ? .85 : .98);
+      const top = layoutTop(element) + order * (isGalleryPanel ? viewportHeight * .04 : 8);
+      const revealStart = isGalleryPanel ? .96 : isHeading ? .85 : .98;
+      const naturalStart = top - viewportHeight * revealStart;
       const revealEnd = isGalleryPanel ? .48 : isControl ? .78 : .64;
       const naturalEnd = isHeading
         ? top + element.offsetHeight - viewportHeight * .65
@@ -88,6 +89,7 @@ export function prepareStoryReveals(story) {
     for (const [entry, progress] of changes) {
       const {element} = entry;
       entry.progress = progress;
+      if (entry.isGalleryPanel) element.toggleAttribute('data-gallery-unseen', progress < .16);
       element.toggleAttribute('data-story-pending', progress < 1);
       if (progress < 1) element.style.setProperty('--story-reveal-progress', progress);
       else element.style.removeProperty('--story-reveal-progress');

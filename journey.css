@@ -675,6 +675,19 @@ html:not(.map-only) #explorer:fullscreen {
     translate: 0 calc(24px * (1 - var(--story-reveal-progress)));
   }
 
+  .journey-story [data-story-reveal="gallery-panel"][data-story-pending] {
+    --growth: clamp(0, var(--story-reveal-progress) / .72, 1);
+    --settle: clamp(0, (var(--story-reveal-progress) - .72) / .28, 1);
+    --grow-ease: calc(var(--growth) * var(--growth) * (3 - 2 * var(--growth)));
+    --settle-ease: calc(var(--settle) * var(--settle) * (3 - 2 * var(--settle)));
+    opacity: clamp(0, var(--story-reveal-progress) / .8, 1);
+    scale: calc(.88 + .144 * var(--grow-ease) - .024 * var(--settle-ease));
+  }
+
+  .journey-story .gallery-panel[data-gallery-unseen]:not(:focus-within) {
+    pointer-events: none;
+  }
+
   .journey-story .route-fields label[data-story-pending] {
     translate: none;
   }
