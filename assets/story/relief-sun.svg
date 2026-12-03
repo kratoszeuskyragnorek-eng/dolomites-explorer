@@ -1,11 +1,11 @@
 <svg width="244" height="244" viewBox="0 0 244 244" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <radialGradient id="sun">
-      <stop stop-color="#ffd6ad"/>
-      <stop offset=".47" stop-color="#ffac70"/>
-      <stop offset=".66" stop-color="#ff843c" stop-opacity=".97"/>
-      <stop offset=".82" stop-color="#ff782f" stop-opacity=".57"/>
-      <stop offset="1" stop-color="#ff782f" stop-opacity="0"/>
+      <stop stop-color="#ff6a0a"/>
+      <stop offset=".47" stop-color="#ff6509"/>
+      <stop offset=".66" stop-color="#ff5c06" stop-opacity=".97"/>
+      <stop offset=".82" stop-color="#f54f03" stop-opacity=".57"/>
+      <stop offset="1" stop-color="#f54f03" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <circle cx="122" cy="122" r="122" fill="url(#sun)"/>

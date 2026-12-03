@@ -1,6 +1,6 @@
 import Lenis from './vendor/lenis-1.3.26.js';
 import { prepareStoryReveals } from './story-reveal.js?v=gallery-stair-rise';
-import { prepareReliefMotion } from './relief-motion.js?v=orange-sun';
+import { prepareReliefMotion } from './relief-motion.js?v=deep-orange-sun';
 
 const portal = document.querySelector('.portal');
 const stage = portal.querySelector('.portal-stage');

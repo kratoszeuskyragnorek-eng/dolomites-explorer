@@ -57,7 +57,7 @@ const fragmentSource = `
     float falloff = exp(-edge * 2.35) * (1.0 - smoothstep(0.62, 1.1, edge));
     float shafts = fan * transmission * (0.30 + fog * 0.67) * falloff;
     float halo = 0.19 * exp(-edge * 7.4) + 0.055 * exp(-edge * 2.8);
-    vec3 color = mix(vec3(1.0, 0.49, 0.25), vec3(1.0, 0.34, 0.14), smoothstep(0.04, 0.75, edge));
+    vec3 color = mix(vec3(1.0, 0.31, 0.06), vec3(1.0, 0.21, 0.025), smoothstep(0.04, 0.75, edge));
     // Screen blending adds this intensity to the panorama. A black pixel leaves it unchanged.
     gl_FragColor = vec4(color * u_sun.w * min(0.69, shafts + halo), 1.0);
   }
