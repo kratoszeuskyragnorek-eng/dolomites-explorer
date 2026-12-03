@@ -499,21 +499,31 @@
   min-height: clamp(360px, calc(100vw * 512 / 1440), 512px);
   align-content: start;
   gap: clamp(32px, 3.75vw, 54px);
-  padding-block: clamp(108px, 15vw, 216px) clamp(48px, 5.8333vw, 84px);
+  padding-block: clamp(108px, 15vw, 216px) clamp(48px, 5.28vw, 76px);
   color: #000;
 }
 
 .pause-chapter h2 {
   font-size: clamp(2rem, 3.3333vw, 3rem);
   line-height: 1.1;
-  letter-spacing: -.01em;
+  letter-spacing: normal;
   text-wrap: balance;
+}
+
+.pause-title-opening {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: .5em;
 }
 
 .pause-chapter p {
   max-width: 486px;
   line-height: 1.5;
-  text-wrap: balance;
+}
+
+@media (max-width: 660px) {
+  .pause-chapter p { text-wrap: balance; }
 }
 
 .guides-chapter .chapter-content {
