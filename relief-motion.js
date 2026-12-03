@@ -34,6 +34,7 @@ export function prepareReliefMotion(story) {
   const list = story.querySelector('.relief-steps');
   const process = list.closest('.relief-process');
   const rows = Array.from(list.children, row => ({row, pin: row.querySelector('.relief-step-pin')}));
+  let previousPosition;
 
   return () => {
     const position = window.scrollY;
@@ -85,20 +86,20 @@ export function prepareReliefMotion(story) {
     chapter.style.setProperty('--relief-front-opacity', smooth(clamp((approach - .18) / .26)));
 
     let lineProgress = 0;
-    const rippleLength = Math.min(160, Math.max(110, viewHeight * .16));
     rows.forEach(({row}, index) => {
       const arrivedAt = arrivals[index].at;
       const nextArrival = (arrivals[index + 1] ?? destination).at;
       const elapsed = position - arrivedAt;
       const copyProgress = smooth(clamp(elapsed / ((nextArrival - arrivedAt) * .72)));
-      const rippleProgress = clamp(elapsed / rippleLength);
-      const remaining = 1 - rippleProgress;
       row.style.setProperty('--relief-pin-opacity', smooth(clamp(elapsed / 20)));
-      row.style.setProperty('--relief-ripple-spread', 1 - remaining ** 2);
-      row.style.setProperty('--relief-ripple-opacity', .9 * clamp(elapsed / 10) * remaining ** 1.25);
       row.style.setProperty('--relief-copy-progress', copyProgress);
+      if (elapsed <= 0) row.removeAttribute('data-pin-ripple');
+      else if (previousPosition !== undefined && previousPosition <= arrivedAt) {
+        row.setAttribute('data-pin-ripple', '');
+      }
       lineProgress += copyProgress;
     });
     list.style.setProperty('--relief-line-progress', lineProgress / rows.length);
+    previousPosition = position;
   };
 }

@@ -199,11 +199,21 @@
     width: 36px;
     height: 36px;
     box-sizing: border-box;
-    border: 1px solid #ffbd2e;
+    border: 2px solid #b9750b;
     border-radius: 50%;
     pointer-events: none;
-    opacity: var(--relief-ripple-opacity, 0);
-    scale: calc(1 + var(--relief-ripple-expansion, 1.45) * var(--relief-ripple-spread, 0));
+    opacity: 0;
+  }
+
+  .relief-steps li[data-pin-ripple]::before {
+    animation: relief-pin-ripple 900ms cubic-bezier(.2, .65, .4, 1) both;
+  }
+
+  @keyframes relief-pin-ripple {
+    from { opacity: 0; scale: 1; }
+    12% { opacity: .98; }
+    46% { opacity: .76; }
+    to { opacity: 0; scale: var(--relief-ripple-scale, 2.5); }
   }
 
   .relief-steps li > div {
@@ -254,7 +264,7 @@
   }
   .relief-steps { gap: 18px; margin: 0; padding-top: 22px; }
   .relief-steps::before { inset: 0 0 auto; width: auto; height: 1px; }
-  .relief-steps li { --relief-ripple-expansion: .85; min-height: 0; }
+  .relief-steps li { --relief-ripple-scale: 1.9; min-height: 0; }
 }
 
 @media (max-width: 660px) and (prefers-reduced-motion: no-preference) {
