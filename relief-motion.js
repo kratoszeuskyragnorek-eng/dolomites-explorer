@@ -1,4 +1,4 @@
-import { prepareReliefLight } from './relief-light.js?v=1';
+import { prepareReliefLight } from './relief-light.js?v=2';
 
 const mix = (from, to, amount) => from + (to - from) * amount;
 const clamp = value => Math.min(1, Math.max(0, value));

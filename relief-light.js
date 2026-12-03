@@ -58,7 +58,8 @@ const fragmentSource = `
     float shafts = valley * transmission * (0.26 + fog * 0.58) * falloff;
     float halo = 0.16 * exp(-edge * 9.4);
     vec3 color = mix(vec3(1.0, 0.93, 0.79), vec3(1.0, 0.98, 0.92), smoothstep(0.08, 0.92, edge));
-    gl_FragColor = vec4(color, u_sun.w * min(0.69, shafts + halo));
+    // Screen blending adds this intensity to the panorama. A black pixel leaves it unchanged.
+    gl_FragColor = vec4(color * u_sun.w * min(0.69, shafts + halo), 1.0);
   }
 `;
 
@@ -74,10 +75,9 @@ function compile(gl, type, source) {
 
 export function prepareReliefLight(canvas) {
   const gl = canvas.getContext('webgl', {
-    alpha: true,
+    alpha: false,
     antialias: false,
     depth: false,
-    premultipliedAlpha: false,
     powerPreference: 'low-power'
   });
   if (!gl) return null;
