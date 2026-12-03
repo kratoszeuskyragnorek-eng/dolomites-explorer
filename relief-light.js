@@ -38,12 +38,12 @@ const fragmentSource = `
     float distanceToSun = length(ray);
     float edge = max(0.0, distanceToSun - u_sun.z);
     float angle = atan(ray.y, -ray.x);
-    float fan = smoothstep(-2.16, -1.76, angle) * (1.0 - smoothstep(0.05, 0.58, angle));
+    float valley = smoothstep(-0.67, -0.32, angle) * (1.0 - smoothstep(0.55, 1.05, angle));
 
     // Wind changes the cloud openings that admit light into each shaft.
-    float openings = 0.76 * noise(vec2(angle * 21.0 - u_time * 0.19, u_sun.x * 1.3 + u_time * 0.12))
-                   + 0.24 * noise(vec2(angle * 49.0 - u_time * 0.32, 2.2 + u_sun.y));
-    float transmission = smoothstep(0.27, 0.83, openings);
+    float openings = 0.72 * noise(vec2(angle * 12.0 - u_time * 0.22, u_sun.x * 1.3 + u_time * 0.14))
+                   + 0.28 * noise(vec2(angle * 33.0 - u_time * 0.39, 2.2 + u_sun.y));
+    float transmission = smoothstep(0.39, 0.74, openings);
 
     // Accumulate drifting haze along the line from the source to the viewer's sample.
     float fog = 0.0;
@@ -54,10 +54,10 @@ const fragmentSource = `
     }
     fog *= 0.25;
 
-    float falloff = exp(-edge * 2.35) * (1.0 - smoothstep(0.62, 1.1, edge));
-    float shafts = fan * transmission * (0.30 + fog * 0.67) * falloff;
-    float halo = 0.19 * exp(-edge * 7.4) + 0.055 * exp(-edge * 2.8);
-    vec3 color = mix(vec3(1.0, 0.31, 0.06), vec3(1.0, 0.21, 0.025), smoothstep(0.04, 0.75, edge));
+    float falloff = exp(-edge * 2.55) * (1.0 - smoothstep(0.66, 1.28, edge));
+    float shafts = valley * transmission * (0.26 + fog * 0.58) * falloff;
+    float halo = 0.16 * exp(-edge * 9.4);
+    vec3 color = mix(vec3(1.0, 0.93, 0.79), vec3(1.0, 0.98, 0.92), smoothstep(0.08, 0.92, edge));
     // Screen blending adds this intensity to the panorama. A black pixel leaves it unchanged.
     gl_FragColor = vec4(color * u_sun.w * min(0.69, shafts + halo), 1.0);
   }
