@@ -33,7 +33,7 @@ const fragmentSource = `
   }
 
   float rotatingShaft(float angle, float center, float width, float strength, float speed, float phase) {
-    float rotation = 0.043 * sin(u_time * speed + phase);
+    float rotation = 0.20 * sin(u_time * speed + phase);
     float offset = abs(angle - center - rotation);
     return strength * (1.0 - smoothstep(width * 0.15, width, offset));
   }
