@@ -735,16 +735,29 @@
 }
 
 .footer-columns a {
+  position: relative;
   color: inherit;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: .1em;
-  text-underline-offset: .24em;
-  transition: text-decoration-color 160ms ease;
+  text-decoration: none;
 }
 
-.footer-columns a:is(:hover, :focus-visible) {
-  text-decoration-color: currentColor;
+.footer-columns a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.footer-columns a:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-columns a::after { transition: transform 280ms ease; }
 }
 
 .footer-wordmark {
