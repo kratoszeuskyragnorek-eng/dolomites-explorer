@@ -32,6 +32,12 @@ const fragmentSource = `
     );
   }
 
+  float rotatingShaft(float angle, float center, float width, float strength, float speed, float phase) {
+    float rotation = 0.043 * sin(u_time * speed + phase);
+    float offset = abs(angle - center - rotation);
+    return strength * (1.0 - smoothstep(width * 0.15, width, offset));
+  }
+
   void main() {
     vec2 point = v_position * vec2(u_aspect, 1.0);
     vec2 ray = point - u_sun.xy;
@@ -40,10 +46,14 @@ const fragmentSource = `
     float angle = atan(ray.y, -ray.x);
     float valley = smoothstep(-0.67, -0.32, angle) * (1.0 - smoothstep(0.55, 1.05, angle));
 
-    // Wind changes the cloud openings that admit light into each shaft.
-    float openings = 0.72 * noise(vec2(angle * 12.0 - u_time * 0.22, u_sun.x * 1.3 + u_time * 0.14))
-                   + 0.28 * noise(vec2(angle * 33.0 - u_time * 0.39, 2.2 + u_sun.y));
-    float transmission = smoothstep(0.39, 0.74, openings);
+    // Each shaft turns a few degrees around the sun at its own rate.
+    float transmission = rotatingShaft(angle, -0.46, 0.12, 0.53, 0.43, 0.0)
+                       + rotatingShaft(angle, -0.24, 0.14, 0.69, 0.62, 1.8)
+                       + rotatingShaft(angle, -0.03, 0.12, 0.48, 0.35, 3.3)
+                       + rotatingShaft(angle,  0.16, 0.14, 0.74, 0.71, 0.9)
+                       + rotatingShaft(angle,  0.39, 0.15, 0.57, 0.49, 2.5)
+                       + rotatingShaft(angle,  0.61, 0.13, 0.67, 0.56, 4.6)
+                       + rotatingShaft(angle,  0.83, 0.15, 0.46, 0.38, 5.2);
 
     // Accumulate drifting haze along the line from the source to the viewer's sample.
     float fog = 0.0;
