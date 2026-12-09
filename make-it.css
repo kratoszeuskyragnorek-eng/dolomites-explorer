@@ -736,10 +736,16 @@
 
 .footer-columns a {
   color: inherit;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: .1em;
+  text-underline-offset: .24em;
+  transition: text-decoration-color 160ms ease;
 }
 
-.footer-columns a:hover, .footer-columns a:focus-visible { text-decoration: underline; }
+.footer-columns a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
 
 .footer-wordmark {
   position: absolute;
