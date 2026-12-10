@@ -141,6 +141,8 @@
   top: calc(100% - var(--relief-slope-depth));
   right: 0;
   width: 53.542%;
+  /* A vertical scrollbar narrows the SVG while the slope depth uses vw. */
+  min-height: calc(var(--relief-slope-depth) + 2px);
 }
 
 .relief-reading {
